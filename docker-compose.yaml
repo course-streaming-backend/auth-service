@@ -1,0 +1,96 @@
+services:
+  db:
+    image: postgres:17
+    container_name: primary_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+    ports:
+      - "5433:5433"
+    volumes:
+      - ./database/postgres-data:/var/lib/postgresql/data:Z
+
+  redis-master:
+    image: bitnami/redis:latest
+    container_name: redis-master
+    restart: unless-stopped
+    environment:
+      REDIS_REPLICATION_MODE: master
+      REDIS_PASSWORD: test
+      REDIS_DISABLE_COMMANDS: FLUSHDB,FLUSHALL
+    ports:
+      - "6378:6378"
+
+  redis-replica-1:
+    image: bitnami/redis:latest
+    container_name: redis-replica-1
+    restart: unless-stopped
+    depends_on:
+      - redis-master
+    environment:
+      REDIS_REPLICATION_MODE: replica
+      REDIS_MASTER_HOST: redis-master
+      REDIS_MASTER_PORT_NUMBER: 6379
+      REDIS_MASTER_PASSWORD: test
+      REDIS_PASSWORD: test
+      REDIS_DISABLE_COMMANDS: FLUSHDB,FLUSHALL
+
+  redis-replica-2:
+    image: bitnami/redis:latest
+    container_name: redis-replica-2
+    restart: unless-stopped
+    depends_on:
+      - redis-master
+    environment:
+      REDIS_REPLICATION_MODE: replica
+      REDIS_MASTER_HOST: redis-master
+      REDIS_MASTER_PORT_NUMBER: 6379
+      REDIS_MASTER_PASSWORD: test
+      REDIS_PASSWORD: test
+      REDIS_DISABLE_COMMANDS: FLUSHDB,FLUSHALL
+
+  sentinel-1:
+    image: bitnami/redis-sentinel:latest
+    container_name: sentinel-1
+    restart: unless-stopped
+    depends_on:
+      - redis-master
+    environment:
+      ALLOW_EMPTY_PASSWORD: "yes"
+      REDIS_MASTER_HOST: redis-master
+      REDIS_MASTER_PORT_NUMBER: 6379
+      REDIS_MASTER_SET: mymaster
+      REDIS_MASTER_PASSWORD: test
+      REDIS_SENTINEL_QUORUM: 2
+    ports:
+      - "26377:26377"
+
+  sentinel-2:
+    image: bitnami/redis-sentinel:latest
+    container_name: sentinel-2
+    restart: unless-stopped
+    depends_on:
+      - redis-master
+    environment:
+      ALLOW_EMPTY_PASSWORD: "yes"
+      REDIS_MASTER_HOST: redis-master
+      REDIS_MASTER_PORT_NUMBER: 6379
+      REDIS_MASTER_SET: mymaster
+      REDIS_MASTER_PASSWORD: test
+      REDIS_SENTINEL_QUORUM: 2
+
+  sentinel-3:
+    image: bitnami/redis-sentinel:latest
+    container_name: sentinel-3
+    restart: unless-stopped
+    depends_on:
+      - redis-master
+    environment:
+      ALLOW_EMPTY_PASSWORD: "yes"
+      REDIS_MASTER_HOST: redis-master
+      REDIS_MASTER_PORT_NUMBER: 6379
+      REDIS_MASTER_SET: mymaster
+      REDIS_MASTER_PASSWORD: test
+      REDIS_SENTINEL_QUORUM: 2
