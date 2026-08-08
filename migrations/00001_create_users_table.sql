@@ -1,7 +1,7 @@
 -- +goose UP
 -- +goose StatementBegin
 CREATE TABLE IF NOT EXISTS users (
-    id UUID PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
     email TEXT UNIQUE NOT NULL CHECK (length(trim(email)) > 0),
 	username TEXT UNIQUE NOT NULL CHECK (length(trim(email)) > 0),
 	phone TEXT UNIQUE DEFAULT NULL,

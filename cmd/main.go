@@ -9,11 +9,11 @@ import (
 
 func main() {
 	if err := godotenv.Load(".env"); err != nil {
-		log.Fatalf("failed to load env file: %v", err)
+		log.Printf("warning: no .env file found: %v", err)
 	}
-	addr := os.Getenv("PORT")
+	addr := os.Getenv("GRPC_PORT")
 	if addr == "" {
-		addr = "8080"
+		addr = "50051"
 	}
 
 	app := &app{

@@ -6,14 +6,15 @@ import (
 	"github.com/google/uuid"
 )
 
+// not needed? use gRPC instead? we'll see
 type User struct {
-	ID                        uuid.UUID  `json:"id"`
-	Name                      string     `json:"name"`
-	Username                  string     `json:"username"`
-	IsSuspended               string     `json:"is_suspended"`
-	Email                     string     `json:"email"`
-	TwoFaEnabled              bool       `json:"two_fa_enabled"`
-	TwoFaEncryptionKeyVersion int        `json:"two_fa_encryption_key_version"`
-	VerifiedAt                *time.Time `json:"verified_at"`
-	PhoneNumber               *int       `json:"phone_number"`
+	ID                        uuid.UUID
+	Name                      string
+	Username                  string
+	IsSuspended               string
+	Email                     string
+	TwoFaEnabled              bool
+	TwoFaEncryptionKeyVersion int
+	VerifiedAt                *time.Time
+	PhoneNumber               *int
 }

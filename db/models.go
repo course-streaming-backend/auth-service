@@ -5,11 +5,12 @@
 package db
 
 import (
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type User struct {
-	ID                           pgtype.UUID        `json:"id"`
+	ID                           uuid.UUID          `json:"id"`
 	Email                        string             `json:"email"`
 	Username                     string             `json:"username"`
 	Phone                        *string            `json:"phone"`
